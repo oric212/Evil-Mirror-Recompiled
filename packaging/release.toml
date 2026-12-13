@@ -30,7 +30,3 @@ desktop_file = "packaging/linux/EvilMirrorRecompiled.desktop"
 icon = "psxrecomp/assets/psxrecomp.png"
 payload_dir = "EvilMirrorRecompiled"
 env_prefix = "PSX_EVILMIRRORRECOMPILED"
-
-[diagnostics]
-game_id = "SLUS-01559"
-package_id = "slus-01559.diagnostics"

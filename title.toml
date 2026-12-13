@@ -3,5 +3,7 @@ name = "Hugo: The Evil Mirror"
 executable = "EvilMirrorRecompiled"
 window_title = "Hugo: The Evil Mirror Recompiled"
 version_file = "packaging/VERSION"
+# No preloaded mods yet (PSXRecomp's diagnostics recording package can be added when the game is playable).
+preloaded_mods = "NONE"
 
 [build]

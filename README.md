@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.jpeg" alt="Hugo: Evil Mirror Recompiled" width="100%">
+  <img src="docs/images/logo.jpeg" alt="Hugo: Evil Mirror Recompiled" width="100%">
 </p>
 
 <h1 align="center">Hugo: The Evil Mirror: PC Port</h1>

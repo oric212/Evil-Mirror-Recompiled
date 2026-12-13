@@ -1,7 +1,7 @@
 # Evil Mirror Recompiled: working rules
 
 Rules for working on this repository (people and AI agents). Paths are relative to the repository root.
-`.claude/CLAUDE.md` loads this file for Claude Code.
+A local, untracked `.claude/CLAUDE.md` can load this file for Claude Code.
 
 ## Start of a session
 
@@ -52,7 +52,7 @@ the staged files, commit and push.
 Never download or commit proprietary game or BIOS content, retail executables, disc images, extracted assets,
 captures, recordings or generated code. Local content (`rom/`, `game_data/`), analysis output (`work/`,
 `research/`), generated code and build output (`build*/`) stay ignored. Documents record numbers and descriptions
-only. `assets/logo.jpeg` is the project's own logo.
+only. `docs/images/logo.jpeg` is the project's own logo.
 
 ## Builds
 

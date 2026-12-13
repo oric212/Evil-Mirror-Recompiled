@@ -13,7 +13,7 @@ game files locally.
 - Generated code: the ignored `build/` tree (PSXRecomp writes it to `build/generated/`).
 - Analysis output: ignored `research/` or `work/`.
 
-`assets/logo.jpeg` is the project's own logo, made by the project's author.
+`docs/images/logo.jpeg` is the project's own logo, made by the project's author.
 
 ## Framework and dependencies
 

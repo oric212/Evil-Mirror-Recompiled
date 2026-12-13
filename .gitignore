@@ -73,3 +73,5 @@ __pycache__/
 *.mcr
 # Runtime reports and freeze dumps written next to the game.
 /psx_*.json
+# Local AI assistant settings (the shared rules are docs/guides/WORKING_RULES.md).
+/.claude/
