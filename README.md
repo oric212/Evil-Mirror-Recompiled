@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/status-early%20development-orange" alt="Early development">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-blue" alt="Windows 10 and 11">
-  <img src="https://img.shields.io/badge/license-GPL--3.0-green" alt="GPL-3.0">
+  <img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-green" alt="PolyForm Noncommercial 1.0.0">
 </p>
 
 ---
@@ -67,6 +67,13 @@ generated from the game.
 
 AI tools are used for coding, investigation and documentation. Changes are checked with automated tests and
 comparisons against the original game; unverified work is labeled in the progress records.
+
+## License
+
+The project's own files are licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE), with the
+additional permissions in [PERMISSIONS.md](PERMISSIONS.md): free to use, change and share, supported by donations
+or advertising if you like, but never sold. This matches PSXRecomp's license. The game itself is not included and
+is not covered.
 
 ## Credits
 

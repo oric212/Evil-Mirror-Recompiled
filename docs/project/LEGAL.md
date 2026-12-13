@@ -1,5 +1,10 @@
 # Game content and dependency licenses
 
+The project's own files are licensed under the PolyForm Noncommercial License 1.0.0 (root [LICENSE](../../LICENSE)),
+with the additional permissions in [PERMISSIONS.md](../../PERMISSIONS.md): donations and advertising allowed, and
+everything free to download and play. This matches PSXRecomp, which every build contains. The license grants no
+rights to the original game.
+
 No proprietary game content belongs in this repository: disc images, retail executables, pictures, music, voices,
 films, text or other extracted assets, from the PlayStation disc or from the PC release. Players provide their own
 game files locally.
@@ -22,8 +27,8 @@ game files locally.
 Releases built with PSXRecomp must be free to download and play, and must ship the notices PSXRecomp's packaging
 collects (`licenses/`), its `PERMISSIONS.md` statement and the OpenBIOS MIT notice.
 
-**Open question (2026-12-13):** this repository is licensed GPL-3.0, but a build links PSXRecomp, which is licensed
-PolyForm Noncommercial. The two licenses cannot both cover one program. Existing PSXRecomp game projects use
-PolyForm Noncommercial for their own files. The owner decides this repository's license before the first release.
+**License decision (2026-12-13):** the repository moved from GPL-3.0 to PolyForm Noncommercial 1.0.0 to match
+PSXRecomp. GPL-3.0 could not cover a program that links PSXRecomp, and PSXRecomp's other game projects use the same
+license.
 
 Review staged files before every commit; the ignore rules help but do not replace the review.
