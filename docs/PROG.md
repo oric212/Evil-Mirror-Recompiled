@@ -32,5 +32,6 @@ the logos through the menus, both films and the level card into the first level.
 BIOS starts the game 319 frames later than the port's; counted from there, the oracle still falls behind, by 120
 frames at the first picture and 240 frames by the first level. Cause, from both sides' interrupt traces: PSXRecomp's
 CD-ROM model starts a read after a far Setloc with no seek time (first sector within 1 frame), where the oracle
-waits 20 to 38 frames; steady reading matches exactly. This is a framework problem, to be reported upstream. Not
+waits 20 to 38 frames; steady reading matches exactly. This is a framework problem, reported upstream as
+[psxrecomp#1135](https://github.com/RetroPortingToolKit/psxrecomp/issues/1135). Not
 yet compared byte for byte ([Phase 1](project/IMPLEMENTATION_PLAN.md#phase-1-first-boot)).

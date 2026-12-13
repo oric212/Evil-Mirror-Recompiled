@@ -51,6 +51,6 @@ Widescreen, higher resolution, launcher settings and a release through PSXRecomp
 ## Current next step
 
 Phase 1: the port's loads finish early because PSXRecomp's CD-ROM model gives reads after a far Setloc no seek time
-(2026-12-13). Report it upstream; compare the rest with the oracle at matched points, which now means syncing on
+(2026-12-13; reported as [psxrecomp#1135](https://github.com/RetroPortingToolKit/psxrecomp/issues/1135)). Compare the rest with the oracle at matched points, which now means syncing on
 game state rather than frame numbers. Compare memory byte for byte at a matched point; listen to the captured
 sound; play further until the first overlay loads.

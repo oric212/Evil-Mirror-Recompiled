@@ -81,10 +81,10 @@ file instead). Beetle stamps events with the cycle of their frame's start, so co
 Steady reading matches exactly (2,389 sectors in about 1,090 frames on both). Acknowledgement to first sector of a
 read: port at most 1 frame; oracle 13 reads of 20 to 38 frames (303 frames in all). PSXRecomp's `cdrom.c` waits one
 1x sector period before the first sector whatever the distance; `setloc_seek_far` only affects SeekL/SeekP.
-Upstream issue drafted in `work/upstream/psxrecomp-read-seek-time.md`, not filed yet.
+Reported upstream as [psxrecomp#1135](https://github.com/RetroPortingToolKit/psxrecomp/issues/1135) (2026-12-13).
 
 ## Next
 
-File the seek-time issue upstream (with the owner's approval). Then compare with the oracle at matched game states
+Follow [psxrecomp#1135](https://github.com/RetroPortingToolKit/psxrecomp/issues/1135) (seek time). Compare with the oracle at matched game states
 rather than frame numbers, byte for byte where possible. Listen to `work/audio/menus3.wav`. Then play further into
 the level to reach the first overlay.
