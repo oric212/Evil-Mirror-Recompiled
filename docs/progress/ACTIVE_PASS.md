@@ -43,10 +43,23 @@ The project is being set up as a PSXRecomp title: `external/psxrecomp/` and `ext
   `<frame> NONE` releases; a press holds until the next line. Tap a button for about 6 frames. The script that
   reaches the first level presses Cross at frame 1,800 and every 150 frames after (`1800 CROSS`, `1806 NONE`,
   `1950 CROSS`, ...); kept locally as `work/input/menus1.txt`.
-- **DuckStation** (reference for comparisons): portable x64 build from the official `latest` release of
-  2026-12-12, in `D:\ps1\duckstation` (outside the repository; `portable.txt` keeps its settings there). Its
-  `bios` folder holds PSXRecomp's bundled OpenBIOS image, so the reference runs on the same BIOS as the port; no
-  retail BIOS. Not configured or run yet.
+- **Beetle oracle** (automated reference), all outside the repository in `D:\ps1`:
+  - `beetle-psx/`: Beetle PSX at `5759277b` with PSXRecomp's seven `docs/beetle_*.patch` hooks, built with the
+    project toolchain: `mingw32-make platform=mingw_x86_64 STATIC_LINKING=1 HAVE_LIGHTREC=0 CC=clang CXX=clang++
+    AR=llvm-ar`, then `mednafen_psx_libretro.dll` copied to `libmednafen_psx.a` (it is an archive). A junction
+    `external/psxrecomp/beetle-psx` (ignored by the submodule) points at it; CMake looks there.
+  - `beetle-build/psx-beetle.exe`: built by `D:\ps1\build_beetle.sh` (runtime configure with
+    `-DPSX_RECOMP_UI=OFF -DPSX_DEBUG_TOOLS=ON -DPSXRECOMP_ALLOW_NO_BIOS=ON`, target `psx-beetle`).
+  - `oracle/bios/`: PSXRecomp's OpenBIOS under `scph5500/5501/5502.bin` (Beetle picks by region and otherwise
+    boots its own, different OpenBIOS), plus `dummy.cue`. Beetle's log must show SHA-1 `95419841...`.
+  - Run headless from `D:\ps1\oracle` with the toolchain `bin` on `PATH`, `SDL_VIDEODRIVER=dummy` and
+    `SDL_RENDER_DRIVER=software`: `psx-beetle.exe D:/ps1/oracle/bios/scph5501.bin --port 4382 --disc <cue>`.
+    It runs paced at 59.94 Hz and starts with no memory cards.
+  - `D:\ps1\drive_oracle.py SCRIPT OUT_DIR --until N --every 30 --offset 319` replays a port input script and
+    saves screenshots named by port frame. `--offset 319`: the oracle's BIOS loads the game 319 frames later
+    (frame 513 against the port's 194).
+- **DuckStation** (checks by eye and by hand): portable build of 2026-12-12 in `D:\ps1\duckstation`, on the same
+  OpenBIOS. Not configured yet.
 - Logs go to `work/logs/` (ignored).
 
 ## Last run (2026-12-13)
@@ -56,8 +69,13 @@ The project is being set up as a PSXRecomp title: `external/psxrecomp/` and `ext
 each Cross. 99.979% of guest instructions native. Interpreted: OpenBIOS kernel code and six calls into two game
 routines rewritten in RAM (0x800809B0, 0x80080B40). No overlay code ran. About 3 minutes per run.
 
+Oracle run with the same script, `--offset 319` (`work/frames/oracle2`, sheet `work/frames/oracle2_vs_port_sheet.png`):
+same path (logos, Hugo-Net, language and main menus, difficulty, film, level card, film, level). Landmarks counted
+in port frames: first picture 450 / 570, yellow Hugo-Net screen 1,530 / 1,710, first level 3,030 / 3,270 (port /
+oracle), so the oracle falls further behind with each load. No load-speed mod is enabled in the port.
+
 ## Next
 
-Capture the same input from it; compare the first level, including the snow
-puffs that changed with the seeds. Listen to `work/audio/menus3.wav`. Then play further into the level to reach
-the first overlay.
+Find the first divergence in the load timing: `cdrom_cmd_dump` on the oracle against the port's CD trace, from game
+start. Then compare memory byte for byte at a matched point, including the snow puffs that changed with the seeds.
+Listen to `work/audio/menus3.wav`. Then play further into the level to reach the first overlay.

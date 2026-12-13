@@ -33,8 +33,9 @@ A native Windows port of *Hugo: The Evil Mirror* (USA, SLUS-01559), built as a g
 
 ## Correctness and status
 
-- **Game-visible results must match the original.** The reference is DuckStation running the same disc. Prefer
-  byte-exact comparisons of memory over judging pictures.
+- **Game-visible results must match the original.** Automated comparisons use PSXRecomp's Beetle PSX oracle
+  (`psx-beetle`) running the same disc on the same OpenBIOS; DuckStation is for checks by eye and by hand (the
+  owner's decision, 2026-12-13). Prefer byte-exact comparisons of memory over judging pictures.
 - **The user verifies by inspection.** Save frames to `work/frames/` and audio to `work/audio/` and ask. Record what
   they confirmed, separately from comparisons with the original.
 - **Honest status.** Keep Verified separate from Operational or untested. Say what was measured, on which run.

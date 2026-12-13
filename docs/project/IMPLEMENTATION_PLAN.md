@@ -30,12 +30,12 @@ packaging a port needs.
 ### Phase 1: first boot (current)
 
 Boot -> logos -> intro film -> title menu -> first level (all reached on 2026-12-13 in automated runs). Record what
-works and the smallest sequence that reproduces each failure. Set up DuckStation with the USA disc as the reference
-for comparisons.
+works and the smallest sequence that reproduces each failure. Compare with PSXRecomp's Beetle PSX oracle (set up
+2026-12-13).
 
 ### Phase 2: the whole game
 
-Every world and its overlays: capture, compile ahead of time, compare with DuckStation. Controllers, memory card,
+Every world and its overlays: capture, compile ahead of time, compare with the oracle. Controllers, memory card,
 films and XA music.
 
 ### Phase 3: enhancements and release
@@ -50,5 +50,7 @@ Widescreen, higher resolution, launcher settings and a release through PSXRecomp
 
 ## Current next step
 
-Phase 1: the first level is reached with an input script (2026-12-13). Compare in DuckStation (installed in `D:\ps1`)
-the run with the original; listen to the captured sound; play further until the first overlay loads.
+Phase 1: the port's loads finish sooner than the oracle's (240 frames by the first level, counted from game start).
+Compare the CD-ROM command timing on both sides (`cdrom_cmd_dump` on the oracle, the port's own CD trace) to find
+the first divergence; then compare memory byte for byte at a matched point. Listen to the captured sound; play
+further until the first overlay loads.

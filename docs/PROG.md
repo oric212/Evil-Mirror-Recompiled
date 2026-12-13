@@ -16,7 +16,7 @@ explains the approach.
 | Controllers, memory card | ⏳ Not reached yet |
 | Data archive research | 🔧 Surveyed by hand ([disc layout](reference/DISC_LAYOUT.md)) |
 
-Statuses: ✅ matches the original (compared with DuckStation), 🟢 tested (played or listened to), 🔵 runs (automated
+Statuses: ✅ matches the original (compared with the Beetle oracle), 🟢 tested (played or listened to), 🔵 runs (automated
 runs only), 🔧 incomplete, ⛔ blocking, ⏳ not reached yet.
 
 ## Where things stand
@@ -25,6 +25,11 @@ runs only), 🔧 incomplete, ⛔ blocking, ⏳ not reached yet.
 the logo films, the menus (driven by an input script) and the opening film into the first level, an ice slope where
 Hugo moves and jumps, by about frame 3,100. Up to frame 6,000 no overlay code ran; 99.979% of guest instructions run
 as native code. What is still interpreted is OpenBIOS kernel code and two game routines that the game rewrites in
-RAM (six calls). Runs are deterministic. Not compared with DuckStation yet; not played by hand yet; sound not
-listened to yet. Next: DuckStation is installed in `D:\ps1`; compare the run with it
+RAM (six calls). Runs are deterministic. Not played by hand yet; sound not listened to yet.
+
+First comparison with the Beetle PSX oracle (same disc, same OpenBIOS, same input): both take the same path from
+the logos through the menus, both films and the level card into the first level. The timing differs. The oracle's
+BIOS starts the game 319 frames later than the port's; counted from there, the oracle still falls behind, by 120
+frames at the first picture and 240 frames by the first level, so the port's loads finish sooner. Not yet compared
+byte for byte. Next: find where the loads diverge
 ([Phase 1](project/IMPLEMENTATION_PLAN.md#phase-1-first-boot)).
