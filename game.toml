@@ -2,7 +2,7 @@
 # Review before shipping. Runtime quirks / overlay seeds still need hand work.
 
 [game]
-name = "Hugo - The Evil Mirror (USA) (En,Es)"
+name = "Hugo: The Evil Mirror"
 id = "SLUS-01559"
 players = 2
 exe = "disc/SLUS_015.59"

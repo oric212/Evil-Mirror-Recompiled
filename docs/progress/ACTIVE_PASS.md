@@ -92,15 +92,30 @@ Level controls (`work/input/dirs1.txt`): Up walks forward, Left/Right turn, Down
 jumps Hugo stays at the start to frame 15,000; no overlay code ran (`overlay` addresses 0) and 99.989% of guest
 instructions were native.
 
+## Owner's first session (2026-12-13)
+
+Played in `build/quick` for about 25,570 frames (replay `saves/replays/SLUS_01559-boot-20261213-173707Z.psxrpl`).
+Reported frame and audio stutter. The log shows 289 audio underruns, about one every 1.3 s. Same 4,200-frame
+script, no pacing: Debug 42.0 fps average, release 120.6 fps (about 125 in the level). So the developer build is too
+slow to play; use `build/release`. On a 144 Hz monitor the launcher's VSync = VRR may also help (not changed).
+The windowed build stalled about 20 s before frame 0 once (freeze dump at frame 0), then ran normally; not looked
+into yet.
+
+Art: `packaging/art/make_art.py` builds the icon (Hugo's face from `docs/images/logo.jpeg` in an orange tile), the
+launcher mark, the window icon (`assets/psxrecomp.png`, which replaces the framework's) and the cover;
+`packaging/art/launcher/assets/theme_game.ini` holds the violet launcher colours. All set in `title.toml`
+(`icon`, `cover`, `launcher_art`). The launcher's layout belongs to recomp-ui; a game sets only colours and images.
+
 ## Next
 
-The owner plays the first level and beyond in the developer build, windowed (command below). PSXRecomp records a
-Playable Replay into `build/quick/saves/replays` (quit normally to finish it) and `overlay_captures.json` beside
+The owner plays the first level and beyond in the **release** build, windowed (command below); the developer build
+(`build/quick`, Debug) runs at 42 fps and stutters. PSXRecomp records a
+Playable Replay into `saves/replays` in the repository folder (ignored) (quit normally to finish it) and `overlay_captures.json` beside
 the exe if code streams from the disc. Then replay it headless with `--replay` and captures, compile any overlays,
 and compare. Follow [psxrecomp#1135](https://github.com/RetroPortingToolKit/psxrecomp/issues/1135) (seek time). Listen to `work/audio/menus3.wav`.
 
 ```powershell
 $env:Path = "D:\Cs\Cpp\Evil Mirror Recomplied\work\deps\toolchain\bin;$env:Path"
-Set-Location "D:\Cs\Cpp\Evil Mirror Recomplied\build\quick"
+Set-Location "D:\Cs\Cpp\Evil Mirror Recomplied\build\release"
 .\EvilMirrorRecompiled.exe --disc "D:\Cs\Cpp\Evil Mirror Recomplied\disc\Hugo - The Evil Mirror (USA) (En,Es).cue"
 ```

@@ -42,3 +42,9 @@ In the first level Up walks Hugo forward (he collects diamonds), left and right 
 a timed script cannot finish it. No code has come from the disc in 15,000 frames. Next: the owner plays the level in
 the developer build; PSXRecomp records the session as a replay and captures any streamed code
 ([Phase 1](project/IMPLEMENTATION_PLAN.md#phase-1-first-boot)).
+
+First session by hand (owner, 2026-12-13, about 25,000 frames): frame and audio stutter. It was the developer
+build (`build/quick`, unoptimized Debug), which runs at 42 fps on average against 120 fps for the release build
+(about 125 in the level); the developer build is for tests, the release build (`build/release`) for playing. The
+port has its own app icon, launcher mark, cover and launcher colours, made from the project's logo
+(`packaging/art/make_art.py`, set in `title.toml`); the owner chose the violet colour scheme.
