@@ -1,0 +1,18 @@
+# Function entries the recompiler's scan does not find on its own (SLUS-01559).
+#
+# Each is a short method (one or two instructions ending in a jump) that the game reaches only through a C++
+# virtual-method table in the executable's data section. It starts right after the previous function's final
+# jump and delay slot, so no fall-through or call leads to it. Found 2026-12-13: the first level ran four of them
+# in the interpreter; a sweep of every data word that points at such a boundary found the other seven.
+# Format: one address per line.
+0x800100A0
+0x80011334
+0x80011CA4
+0x8005889C
+0x800588A4
+0x80068CBC
+0x80068CD8
+0x80068EB8
+0x80068FE8
+0x8006E17C
+0x80078210

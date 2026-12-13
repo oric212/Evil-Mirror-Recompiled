@@ -29,7 +29,7 @@ packaging a port needs.
 
 ### Phase 1: first boot (current)
 
-Boot -> logos -> intro film -> title menu (reached the language menu on 2026-12-13) -> first level. Record what
+Boot -> logos -> intro film -> title menu -> first level (all reached on 2026-12-13 in automated runs). Record what
 works and the smallest sequence that reproduces each failure. Set up DuckStation with the USA disc as the reference
 for comparisons.
 
@@ -50,5 +50,5 @@ Widescreen, higher resolution, launcher settings and a release through PSXRecomp
 
 ## Current next step
 
-Phase 1: an input script past the language and main menus into the first level; set up DuckStation for comparisons;
-listen to the captured sound.
+Phase 1: the first level is reached with an input script (2026-12-13). Set up DuckStation (in `D:\ps1`) and compare
+the run with the original; listen to the captured sound; play further until the first overlay loads.

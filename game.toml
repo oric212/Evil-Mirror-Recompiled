@@ -30,10 +30,9 @@ known_crc32 = [
 ]
 
 [recompiler]
-# Extra function seeds. None are needed: the recompiler's own scan finds every function (checked 2026-12-13:
-# identical output with and without the probe's seed list). The missing-file warning is expected. Add a tracked
-# seed file here only when overlay or runtime discoveries need one.
-seeds = "build/seeds/ghidra_funcs.txt"
+# Extra function seeds: methods reached only through virtual-method tables, which the recompiler's own scan
+# misses. The file explains how they were found.
+seeds = "seeds/function_seeds.txt"
 out_dir = "build/generated/game"
 strict = true
 

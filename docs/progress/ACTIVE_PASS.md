@@ -37,14 +37,24 @@ The project is being set up as a PSXRecomp title: `external/psxrecomp/` and `ext
   ```
 
   `--headless` writes no captures (they start with the window).
+- **Run from `build/quick`** (`cd build\quick` first): the runtime writes `psx_last_run_report.json` and freeze
+  reports into the current folder. `interp_detail` in the report lists every interpreted address.
+- **Input scripts** (`--input-script FILE`): lines `<frame> BUTTONS` (`CROSS`, `START`, `UP`, ... joined by `+`),
+  `<frame> NONE` releases; a press holds until the next line. Tap a button for about 6 frames. The script that
+  reaches the first level presses Cross at frame 1,800 and every 150 frames after (`1800 CROSS`, `1806 NONE`,
+  `1950 CROSS`, ...); kept locally as `work/input/menus1.txt`.
+- **DuckStation** (reference for comparisons) is not installed; its folder is `D:\ps1` (outside the repository).
 - Logs go to `work/logs/` (ignored).
 
 ## Last run (2026-12-13)
 
-3,600 frames, hidden window: OpenBIOS hands over to the game at frame 194; logos, ITE Media film, Hugo-Net clip,
-title screen, then the language menu (English/Spanish) from about frame 1,700. 99.968% of guest instructions
-native, 0.032% interpreted. 600 frames take about 42 s, 3,600 about 93 s.
+6,000 frames, hidden window, input script above: OpenBIOS hands over at frame 194; language menu about frame
+1,700; main menu, difficulty, film and loading; first level (ice slope) from about frame 3,100, with Hugo jumping on
+each Cross. 99.979% of guest instructions native. Interpreted: OpenBIOS kernel code and six calls into two game
+routines rewritten in RAM (0x800809B0, 0x80080B40). No overlay code ran. About 3 minutes per run.
 
 ## Next
 
-Phase 1: drive the menus with `--input-script`, reach the first level, set up DuckStation.
+Install DuckStation in `D:\ps1` and capture the same input from it; compare the first level, including the snow
+puffs that changed with the seeds. Listen to `work/audio/menus3.wav`. Then play further into the level to reach
+the first overlay.
