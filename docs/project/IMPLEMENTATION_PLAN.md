@@ -3,48 +3,52 @@
 ## Goal
 
 A native Windows port of *Hugo: The Evil Mirror* (USA, SLUS-01559) that plays exactly like the original, built
-from the player's own disc image. The game's R3000A code is recompiled ahead of time to C++; a small layer of native
-services and targeted hardware emulation stands in for the PlayStation. The working rules are in
-[AGENTS.md](../../AGENTS.md).
+from the player's own disc image. The working rules are in [AGENTS.md](../../AGENTS.md).
 
-## Why recompilation is practical here
+## Approach
 
-- The PS1 has one main CPU (R3000A, no FPU) and 2 MB of RAM; the program is 675,840 bytes.
-- The PC release is the same engine with C++ class names, which speeds up naming the PS1 program's systems.
-- The reference for comparisons is DuckStation, which can save the full machine state at any moment.
+The port is a game project on [PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp), an existing static
+recompilation framework for the PlayStation (beta; about 15 games ported with it, among them *Tomba!*,
+*Ape Escape* and *Mega Man X4–X6*). PSXRecomp translates the game's R3000A code into C, compiles it with a shared
+PS1 hardware runtime, and boots it on the recompiled OpenBIOS. Overlays streamed from the disc are captured and
+compiled ahead of time, with an interpreter as the fallback.
+
+Alternatives considered on 2026-12-13: writing a dedicated recompiler with native services, and
+[PS1Recomp](https://github.com/PS1Recomp/ps1-recomp) (one validated game). PSXRecomp was chosen because it already
+runs many games and has the per-game project workflow, overlay compilation, enhancements, translations and release
+packaging a port needs.
 
 ## Phases
 
-### Phase 0: research (current)
+### Phase 0: setup (done 2026-12-13)
 
-1. **Disc tool** (`tools/disc/`): read `.cue`/`.bin` (MODE2/2352 and MODE1/2352), list and extract ISO 9660
-   files, validate the disc against recorded hashes of the USA image. Tests.
-2. **Archive tool** (`tools/archive/`): walk `HUGO5.CD` chunk by chunk, report types and sizes, export pictures,
-   sounds and text tables to `work/` for inspection. Tests on the header format.
-3. **Program survey:** load `SLUS_015.59` in Ghidra, identify the PsyQ library functions (signature matching), the
-   BIOS calls, the CD and controller paths, and whether the `.CDS` files or the archive carry code (overlays).
-4. **Reference setup:** DuckStation with the USA disc; record how to capture RAM and VRAM at chosen frames.
+1. Toolchain and framework: PSXRecomp's Windows toolchain, and `psxrecomp/` and `recomp-ui/` as submodules.
+2. `python psxrecomp/tools/title.py add` in this repository: title files (`game.toml`, `title.toml`, seeds,
+   `CMakeLists.txt`, packaging) generated from the USA disc; generated code and builds stay ignored.
+3. Developer build (`title.py build --mode quick`) on OpenBIOS only.
 
-### Phase 1: recompiler
+### Phase 1: first boot (current)
 
-The tool that turns `SLUS_015.59` (and any overlays) into C++. Choose between adapting an existing PS1 recompiler
-and writing a small one after the program survey. Requirements: function discovery, jump tables, delay slots, GTE
-instructions (COP2), load delays where the game depends on them, an interpreter bridge with logging.
+Boot -> logos -> intro film -> title menu (reached the language menu on 2026-12-13) -> first level. Record what
+works and the smallest sequence that reproduces each failure. Set up DuckStation with the USA disc as the reference
+for comparisons.
 
-### Phase 2: boot
+### Phase 2: the whole game
 
-Runtime with RAM, scratchpad, BIOS calls as native services, root counters, interrupts and DMA. Goal: the program
-reaches its main loop and its first CD reads match DuckStation.
+Every world and its overlays: capture, compile ahead of time, compare with DuckStation. Controllers, memory card,
+films and XA music.
 
-### Phase 3: picture, films and sound
+### Phase 3: enhancements and release
 
-GPU (GP0/GP1) rendered on the PC's graphics card, MDEC films, SPU and XA audio. Goal: logos, the intro film and
-the title screen match DuckStation.
+Widescreen, higher resolution, launcher settings and a release through PSXRecomp's packaging.
 
-### Phase 4: the whole game
+### Research alongside the phases
 
-Controllers, memory card, every world. Then the player-facing program, settings and enhancements.
+- The `HUGO5.CD` archive and the level files ([disc layout](../reference/DISC_LAYOUT.md)): an asset tool for
+  pictures, sounds and text tables, for debugging and for later content work.
+- The PC release as a map of the engine's systems.
 
 ## Current next step
 
-Phase 0, item 1: the disc tool.
+Phase 1: an input script past the language and main menus into the first level; set up DuckStation for comparisons;
+listen to the captured sound.

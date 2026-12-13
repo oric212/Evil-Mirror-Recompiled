@@ -1,8 +1,9 @@
 # Disc layout
 
 What is on the disc and in the game's data archive. Numbers and descriptions only; no game content. Measured
-2026-12-13 with a throwaway ISO 9660 reader on the user's local images. A proper tool (`tools/disc/`) is the first
-item of the [implementation plan](../project/IMPLEMENTATION_PLAN.md).
+2026-12-13 with a throwaway ISO 9660 reader on the user's local images. PSXRecomp's own disc tools
+(`psxrecomp/tools/inspect_disc_inventory.py`, `prepare_disc.py`) cover disc reading for the build; this page is the
+map for research into the game's data.
 
 ## The PlayStation disc (USA, SLUS-01559)
 

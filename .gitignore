@@ -23,15 +23,15 @@
 *.cds
 
 # Retail executable names, including common local naming variants.
-SLUS_015.59
-SLUS_015.59.*
-SLUS-01559
-SLUS-01559.*
-SLUS_01559
-SLUS_01559.*
-HUGO5.CD
-Hugo5.cd
-HUGO5.EXE
+/SLUS_015.59
+/SLUS_015.59.*
+/SLUS-01559
+/SLUS-01559.*
+/SLUS_01559
+/SLUS_01559.*
+/HUGO5.CD
+/Hugo5.cd
+/HUGO5.EXE
 
 # Proprietary-derived generated code and reverse-engineering output.
 /generated/
@@ -67,3 +67,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 /user/
+
+# PSXRecomp title outputs.
+/saves/
+*.mcr
+# Runtime reports and freeze dumps written next to the game.
+/psx_*.json

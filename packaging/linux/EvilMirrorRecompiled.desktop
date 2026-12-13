@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Hugo: The Evil Mirror Recompiled
+Exec=EvilMirrorRecompiled
+Icon=EvilMirrorRecompiled
+Categories=Game;
+Terminal=false

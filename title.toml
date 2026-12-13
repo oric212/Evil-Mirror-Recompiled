@@ -1,0 +1,6 @@
+[title]
+name = "Hugo: The Evil Mirror"
+executable = "EvilMirrorRecompiled"
+window_title = "Hugo: The Evil Mirror Recompiled"
+
+[build]

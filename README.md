@@ -16,15 +16,16 @@
 
 ---
 
-> **Early development.** There is nothing to play yet. The project is in its research phase: mapping the disc,
-> the game's data files and its program. Progress is recorded in [docs/PROG.md](docs/PROG.md).
+> **Early development.** There is nothing to play yet. The first build, made with
+> [PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp), starts the game and reaches its language menu.
+> Progress is recorded in [docs/PROG.md](docs/PROG.md).
 
 ## What it will be
 
-- **A native PC game.** The game's own PlayStation code, translated to C++ and run as a Windows program. No emulator
-  to set up.
-- **The original game, exactly.** Results are compared with the original running in an emulator: memory, files,
-  pictures and sound.
+- **A native PC game.** The game's own PlayStation code, translated ahead of time and run as a Windows program. No
+  emulator to set up.
+- **The original game, exactly.** Results are compared with the original running in an emulator: memory, pictures
+  and sound.
 - **Better than the original where it does not change the game:** higher resolution, widescreen where possible,
   modern controllers, fast loading.
 
@@ -37,18 +38,18 @@
 
 ## How it works
 
-The game's PlayStation program (MIPS R3000A code) is translated to C++ ahead of time and built into a Windows
-program. A small hand-written layer stands in for the console:
+The port is a game project built on [PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp), a static
+recompilation framework for the PlayStation:
 
-- **Recompiled game code is the base.** Hand-written C++ replaces individual functions only where it pays off.
-- **Native services instead of emulated hardware:** the disc, controllers, memory card and the console's system calls
-  are answered directly on the PC.
-- **Only what the game drives directly is emulated:** the GPU's drawing commands, the GTE (the geometry coprocessor),
-  the SPU (sound), the MDEC (film decoder) and the timers.
-- **Anything unsupported stops the run** at a checked boundary that names it, instead of guessing.
-
-The approach follows [BT2-Recomp](https://github.com/oric212/BT2-Recomp), the same author's PlayStation 2 port of
-*Dragon Ball Z: Budokai Tenkaichi 2*.
+- **The game's program is recompiled.** PSXRecomp translates the game's MIPS R3000A code into C and compiles it into
+  a native Windows program. Code the game loads from the disc later (overlays) is captured, compiled and cached; an
+  interpreter covers it until then.
+- **A shared PlayStation runtime** from PSXRecomp stands in for the console: graphics, sound, CD-ROM, the geometry
+  coprocessor, controllers and memory card.
+- **A free BIOS.** The console's system software is [OpenBIOS](https://github.com/grumpycoders/pcsx-redux), also
+  recompiled, so no console BIOS is needed.
+- **This project adds the game-specific parts:** the disc identity, the game's configuration and analysis inputs,
+  fixes the game needs, and enhancements.
 
 ## Documents
 
@@ -70,5 +71,10 @@ comparisons against the original game; unverified work is labeled in the progres
 ## Credits
 
 - **[oric212](https://github.com/oric212):** the PC port; owner and maintainer.
+- **[PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp)** by Matthew Stanley
+  ([mstan](https://github.com/mstan)) and the [Retro Porting Toolkit](https://retroportingtoolkit.com/) team: the
+  recompiler, the PlayStation runtime and the build and release tools this port is built on.
+- **[OpenBIOS](https://github.com/grumpycoders/pcsx-redux)** by the PCSX-Redux authors: the free PlayStation BIOS
+  the port runs on.
 - *Hugo* and *Hugo: The Evil Mirror* belong to their respective owners. This is an unofficial fan project, not
   affiliated with or endorsed by them.

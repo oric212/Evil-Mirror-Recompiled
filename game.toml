@@ -1,0 +1,54 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Hugo - The Evil Mirror (USA) (En,Es)"
+id = "SLUS-01559"
+players = 2
+exe = "disc/SLUS_015.59"
+disc = "disc/Hugo - The Evil Mirror (USA) (En,Es).cue"
+load_address = "0x80010000"
+entry_pc = "0x8005463C"
+text_size = "0x000A4800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Hugo - The Evil Mirror (USA) (En,Es).bin"
+cue_name = "Hugo - The Evil Mirror (USA) (En,Es).cue"
+boot_exe = "SLUS_015.59"
+known_sizes = [673753920]
+known_md5 = [
+  "1acb3a626b7d1e0c0a596ed7db1c9d9a",
+]
+known_sha1 = [
+  "70b07144b4be4ba6007bd7552cc4cc4d1321f463",
+]
+known_crc32 = [
+  "56524fc8",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "build/generated/game"
+strict = true
+
+[runtime]
+window_title = "Hugo: The Evil Mirror Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "442d5651cad53845a7cefcbc8e14312248e5db479b95f4d963281271389f4cc2"
