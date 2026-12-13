@@ -71,7 +71,7 @@ comparisons against the original game; unverified work is labeled in the progres
 ## License
 
 The project's own files are licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE), with the
-additional permissions in [PERMISSIONS.md](PERMISSIONS.md): free to use, change and share, supported by donations
+additional permissions in [PERMISSIONS.md](docs/project/PERMISSIONS.md): free to use, change and share, supported by donations
 or advertising if you like, but never sold. This matches PSXRecomp's license. The game itself is not included and
 is not covered.
 

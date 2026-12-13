@@ -6,7 +6,7 @@ schema = 1
 name = "EvilMirrorRecompiled"
 display_name = "Hugo: The Evil Mirror Recompiled"
 exe_name = "EvilMirrorRecompiled"
-version_file = "VERSION"
+version_file = "packaging/VERSION"
 
 [build]
 cmake_args = ["-DPSX_SDL_BACKEND=SDL3", "-DPSX_PGXP_VARIANT=OFF"]
@@ -23,7 +23,7 @@ ship = false
 
 [payload]
 start_here = "packaging/release/START_HERE.txt"
-files = ["README.md", "LICENSE", "PERMISSIONS.md"]
+files = ["README.md", "LICENSE", { from = "docs/project/PERMISSIONS.md", to = "PERMISSIONS.md" }]
 
 [linux]
 desktop_file = "packaging/linux/EvilMirrorRecompiled.desktop"

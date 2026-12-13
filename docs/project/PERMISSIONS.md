@@ -3,7 +3,8 @@
 Copyright (c) 2026 oric212
 
 Evil Mirror Recompiled's own files are licensed under the
-[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) (`LICENSE`).
+[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) (the repository's
+root `LICENSE` file).
 This statement adds permissions on top of that license; it does not change the license text.
 
 ## Who grants them, and for what

@@ -1,6 +1,7 @@
-# Evil Mirror Recompiled: working instructions
+# Evil Mirror Recompiled: working rules
 
-Use this repository as the project root.
+Rules for working on this repository (people and AI agents). Paths are relative to the repository root.
+`.claude/CLAUDE.md` loads this file for Claude Code.
 
 ## Start of a session
 
@@ -65,7 +66,8 @@ only. `assets/logo.jpeg` is the project's own logo.
 ## Documentation
 
 `docs/PROG.md` (current progress), `docs/progress/` (handoff, monthly history), `docs/project/` (plan, legal),
-`docs/reference/` (reverse-engineering evidence), `docs/plans/<subsystem>/`, `docs/guides/`. Never leave a document
+`docs/reference/` (reverse-engineering evidence), `docs/plans/<subsystem>/`, `docs/guides/` (these rules and
+other guides). The repository root holds only `README.md`, `LICENSE` and the files git and PSXRecomp require there. Never leave a document
 loose in `docs/`. Read and write docs as UTF-8. When a file moves, update every link to it.
 
 ## Commits

@@ -3,7 +3,7 @@
 ## Goal
 
 A native Windows port of *Hugo: The Evil Mirror* (USA, SLUS-01559) that plays exactly like the original, built
-from the player's own disc image. The working rules are in [AGENTS.md](../../AGENTS.md).
+from the player's own disc image. How to work on it is in the [working rules](../guides/WORKING_RULES.md).
 
 ## Approach
 

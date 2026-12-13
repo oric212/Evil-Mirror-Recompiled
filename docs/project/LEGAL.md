@@ -1,7 +1,7 @@
 # Game content and dependency licenses
 
 The project's own files are licensed under the PolyForm Noncommercial License 1.0.0 (root [LICENSE](../../LICENSE)),
-with the additional permissions in [PERMISSIONS.md](../../PERMISSIONS.md): donations and advertising allowed, and
+with the additional permissions in [PERMISSIONS.md](PERMISSIONS.md): donations and advertising allowed, and
 everything free to download and play. This matches PSXRecomp, which every build contains. The license grants no
 rights to the original game.
 
