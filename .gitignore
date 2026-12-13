@@ -75,3 +75,6 @@ __pycache__/
 /psx_*.json
 # Local AI assistant settings (the shared rules are docs/guides/WORKING_RULES.md).
 /.claude/
+# PSXRecomp's CLI seeds a root psxrecomp/ folder when the framework is not there; ours is in external/.
+/psxrecomp/
+/recomp-ui/

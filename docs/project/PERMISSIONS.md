@@ -12,7 +12,7 @@ This statement adds permissions on top of that license; it does not change the l
 I, oric212, hold the copyright in this project's own files and grant these permissions to anyone using them,
 under the conditions below. They cover this repository's own files only. They do not cover PSXRecomp, recomp-ui,
 OpenBIOS or other third-party components, which keep their own licenses and permissions (PSXRecomp's are in
-`psxrecomp/LICENSE` and `psxrecomp/PERMISSIONS.md`), and they grant no rights in the original game.
+`external/psxrecomp/LICENSE` and `external/psxrecomp/PERMISSIONS.md`), and they grant no rights in the original game.
 
 ## Donations and advertising
 

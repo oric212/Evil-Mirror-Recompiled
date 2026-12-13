@@ -22,8 +22,8 @@ packaging a port needs.
 
 ### Phase 0: setup (done 2026-12-13)
 
-1. Toolchain and framework: PSXRecomp's Windows toolchain, and `psxrecomp/` and `recomp-ui/` as submodules.
-2. `python psxrecomp/tools/title.py add` in this repository: title files (`game.toml`, `title.toml`, seeds,
+1. Toolchain and framework: PSXRecomp's Windows toolchain, and `external/psxrecomp/` and `external/recomp-ui/` as submodules.
+2. `python external/psxrecomp/tools/title.py add` in this repository: title files (`game.toml`, `title.toml`, seeds,
    `CMakeLists.txt`, packaging) generated from the USA disc; generated code and builds stay ignored.
 3. Developer build (`title.py build --mode quick`) on OpenBIOS only.
 

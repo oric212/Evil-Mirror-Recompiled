@@ -19,10 +19,10 @@ game files locally.
 
 | Component | How it is used | License |
 | --- | --- | --- |
-| [PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp) by Matthew Stanley and the Retro Porting Toolkit team | `psxrecomp/` submodule, pinned: recompiler, runtime, launcher, packaging | PolyForm Noncommercial 1.0.0, with the additional permissions in its `PERMISSIONS.md` (free access; donations and advertising allowed) |
-| [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) | `recomp-ui/` submodule, pinned: the launcher's interface | See its repository |
+| [PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp) by Matthew Stanley and the Retro Porting Toolkit team | `external/psxrecomp/` submodule, pinned: recompiler, runtime, launcher, packaging | PolyForm Noncommercial 1.0.0, with the additional permissions in its `PERMISSIONS.md` (free access; donations and advertising allowed) |
+| [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) | `external/recomp-ui/` submodule, pinned: the launcher's interface | See its repository |
 | [OpenBIOS](https://github.com/grumpycoders/pcsx-redux) by the PCSX-Redux authors | Bundled with PSXRecomp, recompiled as the console's BIOS; the only BIOS the port uses (no retail BIOS image is needed to build or play) | MIT |
-| PSXRecomp's own third-party components (SDL3, libchdr, json11 and others) | Through PSXRecomp | Listed in `psxrecomp/THIRD_PARTY_ATTRIBUTION.md` |
+| PSXRecomp's own third-party components (SDL3, libchdr, json11 and others) | Through PSXRecomp | Listed in `external/psxrecomp/THIRD_PARTY_ATTRIBUTION.md` |
 
 Releases built with PSXRecomp must be free to download and play, and must ship the notices PSXRecomp's packaging
 collects (`licenses/`), its `PERMISSIONS.md` statement and the OpenBIOS MIT notice.

@@ -7,7 +7,7 @@ A local, untracked `.claude/CLAUDE.md` can load this file for Claude Code.
 
 1. Read `docs/PROG.md` (current state), `docs/progress/ACTIVE_PASS.md` (handoff and how to run) and
    `docs/project/IMPLEMENTATION_PLAN.md` (order of work).
-2. Before changing how the game runs, read the matching PSXRecomp guide in `psxrecomp/docs/` (start with
+2. Before changing how the game runs, read the matching PSXRecomp guide in `external/psxrecomp/docs/` (start with
    `GETTING_STARTED.md`, `EXECUTION_MODEL.md` and `AOT_SHARDING.md`).
 
 ## Goal and architecture
@@ -15,7 +15,7 @@ A local, untracked `.claude/CLAUDE.md` can load this file for Claude Code.
 A native Windows port of *Hugo: The Evil Mirror* (USA, SLUS-01559), built as a game project on
 [PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp).
 
-- **The framework owns the runtime; this project owns the game.** PSXRecomp (`psxrecomp/` submodule, pinned)
+- **The framework owns the runtime; this project owns the game.** PSXRecomp (`external/psxrecomp/` submodule, pinned)
   provides the recompiler, the PS1 hardware runtime, the recompiled OpenBIOS, the launcher and the packaging. This
   repository holds the title's configuration (`game.toml`), analysis inputs (seeds, symbols), game-specific hooks,
   mods and documentation.

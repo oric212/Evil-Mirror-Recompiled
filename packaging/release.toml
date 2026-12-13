@@ -1,4 +1,4 @@
-# Shared optimized release builder; run psxrecomp/tools/package_title_release.py --channel public.
+# Shared optimized release builder; run external/psxrecomp/tools/package_title_release.py --channel public.
 # Requires the title disc for generation and fresh private boot training.
 schema = 1
 
@@ -27,6 +27,6 @@ files = ["README.md", "LICENSE", { from = "docs/project/PERMISSIONS.md", to = "P
 
 [linux]
 desktop_file = "packaging/linux/EvilMirrorRecompiled.desktop"
-icon = "psxrecomp/assets/psxrecomp.png"
+icon = "external/psxrecomp/assets/psxrecomp.png"
 payload_dir = "EvilMirrorRecompiled"
 env_prefix = "PSX_EVILMIRRORRECOMPILED"

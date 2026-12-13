@@ -2,8 +2,8 @@
 
 ## State
 
-The project is being set up as a PSXRecomp title: `psxrecomp/` and `recomp-ui/` are submodules, and
-`python psxrecomp/tools/title.py add` generates the title files and the game's code from the USA disc.
+The project is being set up as a PSXRecomp title: `external/psxrecomp/` and `external/recomp-ui/` are submodules, and
+`python external/psxrecomp/tools/title.py add` generates the title files and the game's code from the USA disc.
 
 ## Local setup
 
@@ -16,7 +16,7 @@ The project is being set up as a PSXRecomp title: `psxrecomp/` and `recomp-ui/` 
   ```
 
 - `title.py add` copied the disc to the ignored `disc/` folder and generated the code into `build/generated/game`.
-- Build: `python psxrecomp/tools/title.py build --project-root . --mode quick --disc "disc/Hugo - The Evil Mirror (USA) (En,Es).cue"`.
+- Build: `python external/psxrecomp/tools/title.py build --project-root . --mode quick --disc "disc/Hugo - The Evil Mirror (USA) (En,Es).cue"`.
 - **No retail BIOS, by the owner's decision (2026-12-13).** The port builds and runs on OpenBIOS only:
   `CMakeLists.txt` sets `PSXT_BIOS_STEMS` to `OpenBIOS`. PSXRecomp's default declares a second backend (SCPH-1001)
   that needs an original BIOS image at build time; that default is overridden here. Verified 2026-12-13:
@@ -24,6 +24,11 @@ The project is being set up as a PSXRecomp title: `psxrecomp/` and `recomp-ui/` 
   executable boots to the language menu (2,000 frames in 19 s). PSXRecomp's release packager
   (`package_title_release.py`) still forces both backends; releases need that solved upstream or by a supported
   option first.
+- **Submodules live in `external/`** (`CMakeLists.txt` sets `PSXRECOMP_ROOT` and `RECOMP_UI_ROOT`). The build
+  follows them; verified 2026-12-13 (same boot run as before the move). The release packager still assumes the
+  root paths in two places: it records no recomp-ui commit, and `--reuse-build` reads the `psxrecomp` gitlink at
+  the root. Raise both upstream together with the BIOS-backend option. After moving, delete `build/*/CMakeCache.txt`
+  once: the old paths are cached.
 - Run with captures (paths must be absolute; the game runs from `build/quick`; the toolchain's `bin` must be on
   `PATH` for its DLLs):
 
