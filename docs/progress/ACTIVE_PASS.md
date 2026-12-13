@@ -43,7 +43,10 @@ The project is being set up as a PSXRecomp title: `external/psxrecomp/` and `ext
   `<frame> NONE` releases; a press holds until the next line. Tap a button for about 6 frames. The script that
   reaches the first level presses Cross at frame 1,800 and every 150 frames after (`1800 CROSS`, `1806 NONE`,
   `1950 CROSS`, ...); kept locally as `work/input/menus1.txt`.
-- **DuckStation** (reference for comparisons) is not installed; its folder is `D:\ps1` (outside the repository).
+- **DuckStation** (reference for comparisons): portable x64 build from the official `latest` release of
+  2026-12-12, in `D:\ps1\duckstation` (outside the repository; `portable.txt` keeps its settings there). Its
+  `bios` folder holds PSXRecomp's bundled OpenBIOS image, so the reference runs on the same BIOS as the port; no
+  retail BIOS. Not configured or run yet.
 - Logs go to `work/logs/` (ignored).
 
 ## Last run (2026-12-13)
@@ -55,6 +58,6 @@ routines rewritten in RAM (0x800809B0, 0x80080B40). No overlay code ran. About 3
 
 ## Next
 
-Install DuckStation in `D:\ps1` and capture the same input from it; compare the first level, including the snow
+Capture the same input from it; compare the first level, including the snow
 puffs that changed with the seeds. Listen to `work/audio/menus3.wav`. Then play further into the level to reach
 the first overlay.

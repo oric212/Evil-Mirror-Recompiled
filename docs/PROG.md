@@ -26,5 +26,5 @@ the logo films, the menus (driven by an input script) and the opening film into 
 Hugo moves and jumps, by about frame 3,100. Up to frame 6,000 no overlay code ran; 99.979% of guest instructions run
 as native code. What is still interpreted is OpenBIOS kernel code and two game routines that the game rewrites in
 RAM (six calls). Runs are deterministic. Not compared with DuckStation yet; not played by hand yet; sound not
-listened to yet. Next: set up DuckStation in `D:\ps1` and compare
+listened to yet. Next: DuckStation is installed in `D:\ps1`; compare the run with it
 ([Phase 1](project/IMPLEMENTATION_PLAN.md#phase-1-first-boot)).

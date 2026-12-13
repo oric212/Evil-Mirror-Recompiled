@@ -50,5 +50,5 @@ Widescreen, higher resolution, launcher settings and a release through PSXRecomp
 
 ## Current next step
 
-Phase 1: the first level is reached with an input script (2026-12-13). Set up DuckStation (in `D:\ps1`) and compare
+Phase 1: the first level is reached with an input script (2026-12-13). Compare in DuckStation (installed in `D:\ps1`)
 the run with the original; listen to the captured sound; play further until the first overlay loads.
