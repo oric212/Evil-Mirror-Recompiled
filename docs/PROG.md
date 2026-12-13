@@ -34,4 +34,11 @@ frames at the first picture and 240 frames by the first level. Cause, from both 
 CD-ROM model starts a read after a far Setloc with no seek time (first sector within 1 frame), where the oracle
 waits 20 to 38 frames; steady reading matches exactly. This is a framework problem, reported upstream as
 [psxrecomp#1135](https://github.com/RetroPortingToolKit/psxrecomp/issues/1135). Not
-yet compared byte for byte ([Phase 1](project/IMPLEMENTATION_PLAN.md#phase-1-first-boot)).
+RAM on the language menu, 2 MB from each side: 89% identical, including the program and everything loaded from
+disc; the rest is time-dependent (the frame's display list, a streamed-audio buffer, counters, menu animation,
+stack). An exact comparison of that part needs the two sides in step first.
+
+In the first level Up walks Hugo forward (he collects diamonds), left and right turn him; it is a free 3D level, so
+a timed script cannot finish it. No code has come from the disc in 15,000 frames. Next: the owner plays the level in
+the developer build; PSXRecomp records the session as a replay and captures any streamed code
+([Phase 1](project/IMPLEMENTATION_PLAN.md#phase-1-first-boot)).

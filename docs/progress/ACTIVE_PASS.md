@@ -83,8 +83,24 @@ read: port at most 1 frame; oracle 13 reads of 20 to 38 frames (303 frames in al
 1x sector period before the first sector whatever the distance; `setloc_seek_far` only affects SeekL/SeekP.
 Reported upstream as [psxrecomp#1135](https://github.com/RetroPortingToolKit/psxrecomp/issues/1135) (2026-12-13).
 
+RAM at the language menu (port frame 2,600 and oracle frame 3,300, no input; `work/logs/ram-*-lang.bin`): 10.9% of
+the 2 MB differs. 256 KB of it is the GPU display list at 0x80186710 (packet headers on both sides, different
+animation moment); the rest is counters (0x800B4450), a streamed-audio buffer (0x800B4C00), menu animation
+(0x80169790), small kernel areas and the stack. The program image and the data loaded from disc match.
+
+Level controls (`work/input/dirs1.txt`): Up walks forward, Left/Right turn, Down walks back, Cross jumps. With only
+jumps Hugo stays at the start to frame 15,000; no overlay code ran (`overlay` addresses 0) and 99.989% of guest
+instructions were native.
+
 ## Next
 
-Follow [psxrecomp#1135](https://github.com/RetroPortingToolKit/psxrecomp/issues/1135) (seek time). Compare with the oracle at matched game states
-rather than frame numbers, byte for byte where possible. Listen to `work/audio/menus3.wav`. Then play further into
-the level to reach the first overlay.
+The owner plays the first level and beyond in the developer build, windowed (command below). PSXRecomp records a
+Playable Replay into `build/quick/saves/replays` (quit normally to finish it) and `overlay_captures.json` beside
+the exe if code streams from the disc. Then replay it headless with `--replay` and captures, compile any overlays,
+and compare. Follow [psxrecomp#1135](https://github.com/RetroPortingToolKit/psxrecomp/issues/1135) (seek time). Listen to `work/audio/menus3.wav`.
+
+```powershell
+$env:Path = "D:\Cs\Cpp\Evil Mirror Recomplied\work\deps\toolchain\bin;$env:Path"
+Set-Location "D:\Cs\Cpp\Evil Mirror Recomplied\build\quick"
+.\EvilMirrorRecompiled.exe --disc "D:\Cs\Cpp\Evil Mirror Recomplied\disc\Hugo - The Evil Mirror (USA) (En,Es).cue"
+```
