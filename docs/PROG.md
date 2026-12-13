@@ -30,6 +30,7 @@ RAM (six calls). Runs are deterministic. Not played by hand yet; sound not liste
 First comparison with the Beetle PSX oracle (same disc, same OpenBIOS, same input): both take the same path from
 the logos through the menus, both films and the level card into the first level. The timing differs. The oracle's
 BIOS starts the game 319 frames later than the port's; counted from there, the oracle still falls behind, by 120
-frames at the first picture and 240 frames by the first level, so the port's loads finish sooner. Not yet compared
-byte for byte. Next: find where the loads diverge
-([Phase 1](project/IMPLEMENTATION_PLAN.md#phase-1-first-boot)).
+frames at the first picture and 240 frames by the first level. Cause, from both sides' interrupt traces: PSXRecomp's
+CD-ROM model starts a read after a far Setloc with no seek time (first sector within 1 frame), where the oracle
+waits 20 to 38 frames; steady reading matches exactly. This is a framework problem, to be reported upstream. Not
+yet compared byte for byte ([Phase 1](project/IMPLEMENTATION_PLAN.md#phase-1-first-boot)).

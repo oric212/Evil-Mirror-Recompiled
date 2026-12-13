@@ -74,8 +74,17 @@ same path (logos, Hugo-Net, language and main menus, difficulty, film, level car
 in port frames: first picture 450 / 570, yellow Hugo-Net screen 1,530 / 1,710, first level 3,030 / 3,270 (port /
 oracle), so the oracle falls further behind with each load. No load-speed mod is enabled in the port.
 
+Device-event traces (`PSX_DEVTRACE=1`, `devtrace_dump`) of the same run on both sides, port to frame 3,400
+(`work/logs/devtrace-port.json`), oracle to the equivalent of 3,750 (`work/logs/devtrace-oracle.json`). The port
+needs `PSX_DEBUG_SERVER=1` for its debug server (port 4370; its `ping` has no frame, so wait for a captured frame
+file instead). Beetle stamps events with the cycle of their frame's start, so compare oracle timing per frame.
+Steady reading matches exactly (2,389 sectors in about 1,090 frames on both). Acknowledgement to first sector of a
+read: port at most 1 frame; oracle 13 reads of 20 to 38 frames (303 frames in all). PSXRecomp's `cdrom.c` waits one
+1x sector period before the first sector whatever the distance; `setloc_seek_far` only affects SeekL/SeekP.
+Upstream issue drafted in `work/upstream/psxrecomp-read-seek-time.md`, not filed yet.
+
 ## Next
 
-Find the first divergence in the load timing: `cdrom_cmd_dump` on the oracle against the port's CD trace, from game
-start. Then compare memory byte for byte at a matched point, including the snow puffs that changed with the seeds.
-Listen to `work/audio/menus3.wav`. Then play further into the level to reach the first overlay.
+File the seek-time issue upstream (with the owner's approval). Then compare with the oracle at matched game states
+rather than frame numbers, byte for byte where possible. Listen to `work/audio/menus3.wav`. Then play further into
+the level to reach the first overlay.
