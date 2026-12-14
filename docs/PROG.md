@@ -15,6 +15,7 @@ explains the approach.
 | Frame rate | 🔵 60 pictures per second in the levels (was about 49) with `guest_cycle_scale = 2` |
 | Films, music, sound | ⏳ Not reached yet |
 | Controllers, memory card | ⏳ Not reached yet |
+| Launcher and in-game menu | 🔵 Lean launcher (disc from the `data` folder, short Settings), Tab menu with Resolution and Supersampling; checked by screenshot, not played |
 | Data archive research | 🔧 Surveyed by hand ([disc layout](reference/DISC_LAYOUT.md)) |
 
 Statuses: ✅ matches the original (compared with the Beetle oracle), 🟢 tested (played or listened to), 🔵 runs (automated
@@ -68,3 +69,12 @@ Hugo is at the same place at the same VBlank either way. Cost: unpaced, the rele
 instead of 132, still 1.5 times real time. A small frame-rate readout (the game's pictures per second) is on by
 default in the top-left corner; it is a new framework setting (`[video] fps_counter`, launcher General page "Show
 frame rate", F toggles it). Not played or looked at by hand yet; frame times in a paced window not measured.
+
+2026-12-14, third pass: at the owner's request the launcher is lean and the game has a Tab menu. The disc is taken
+from a `data` folder next to the game (no picker; the launcher says where to put it and finds it by itself); the
+disc detail table, platform line, repeated headings and Mods button are gone, and Settings keeps Volume, Vibration,
+window and fullscreen, VSync, the picture preset, Internal resolution, Supersampling (Off, 2x, 4x), the CRT filter
+and image filtering. Tab opens and closes the in-game menu, which now has Resolution and Supersampling rows. These
+are new framework options (`game.toml [launcher]`), kept on local framework branches for upstream pull requests.
+Checked by screenshots of the release build; Supersampling 2x at 4x renders at 8x (start-up log). Not played by
+hand yet.

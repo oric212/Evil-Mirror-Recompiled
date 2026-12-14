@@ -145,9 +145,42 @@ launcher mark, the window icon (`assets/psxrecomp.png`, which replaces the frame
 - Scene notes: the scene manager is at 0x8017F078, its table of 30 scene objects at 0x8017F150; swapping a table
   entry does not change the level.
 
+## Third pass of 2026-12-14: lean launcher, in-game menu, supersampling
+
+- **Owner's request**: a launcher with less text, fewer settings, Tab for the in-game menu, and supersampling.
+- **Title switches** (`game.toml [launcher]`, new framework keys): `compact = true`, `disc_folder = "data"`,
+  `menu_key = "Tab"`. The disc now comes from `data/` next to the executable (any `.cue`/`.chd`/`.iso`/`.img`/`.bin`
+  that is this game's disc; first CUE by name wins). For local runs `build/release/data/` holds hard links to the
+  files in `disc/` (no copy; ignored). `--disc` on the command line still wins.
+- **Framework branches** (local, for upstream pull requests; the submodule pointers stay at upstream):
+  `external/psxrecomp` `feat/lean-launcher-menu` (on top of the earlier branch) and `external/recomp-ui`
+  `feat/compact-dashboard`. A plain `git submodule update` would drop them from the build.
+  - recomp-ui: `GameInfo.compact_dashboard` and `GameInfo.disc_folder`. Compact hides the platform line, the
+    "PLAYER 1" heading, the card file name, the disc detail table (shown again when the disc fails), the Mods button,
+    and on Settings the System card, the PGXP page, the renderer/thread rows and every runtime row but eight
+    (resolution, supersampling, smooth scaling, texture filtering, screen model, scanlines, frame rate, vibration).
+    With a disc folder there is no Browse button; without a disc it says where to put it, opens the folder, and
+    rescans every 2 s.
+  - psxrecomp: the three `[launcher]` keys; `host_keymap_set_title_default` (Tab replaces Ctrl+L/F10 and drops the
+    Tab fast-forward default); in-game menu rows Resolution (Native..8x, Match screen) and Supersampling (Off/2x/4x),
+    live and saved; `video.supersample` becomes an Off/2x/4x choice beside Internal resolution (a player factor
+    multiplies fixed scales, as before).
+- Mods: unpacked package folders in `mods/installed/` load with their own defaults (the local films package does);
+  there is no Mods page in the compact launcher to switch one off.
+- **Checked on the release build (2026-12-14, screenshots in `work/frames/`)**: dashboard without the disc table,
+  platform line, player heading, card file name or Mods button; disc found in `data/` ("Disc verified"); with
+  `data/` missing, the sentence and "Open data folder" show and PLAY is disabled, and the disc is picked up about 3 s
+  after the folder returns. Settings: General (Volume, Vibration), Display (window, fullscreen, VSync, preset,
+  Internal resolution, Supersampling, CRT filter, Image filtering), Hotkeys; no PGXP tab. In game, Tab opens the
+  menu (Display, Audio, Picture, Game) and closes it; Supersampling 2x was saved as `video.supersample = "2"`, and
+  the next start logged "internal resolution 4x ... 8x requested" and "internal scale 8x". Not checked: the live
+  scale change on screen (no log on that run), the compact General page's new Screen card ("Show frame rate"),
+  framework unit tests (not built or run).
+
 ## Next
 
-The owner looks at the frame-rate readout (top-left; turn it off on the launcher's General page, "Show frame rate", or with F) and checks the stick and vibration, then plays the first level and beyond in the **release** build, windowed (command below); the developer build
+The owner tries the lean launcher and the Tab menu (Picture: Resolution, Supersampling) and says what to cut or
+keep. Then the owner looks at the frame-rate readout (top-left; turn it off on the launcher's General page, "Show frame rate", or with F) and checks the stick and vibration, then plays the first level and beyond in the **release** build, windowed (command below); the developer build
 (`build/quick`, Debug) runs at 42 fps and stutters. PSXRecomp records a
 Playable Replay into `saves/replays` in the repository folder (ignored) (quit normally to finish it) and `overlay_captures.json` beside
 the exe if code streams from the disc. Then replay it headless with `--replay` and captures, compile any overlays,
@@ -156,5 +189,5 @@ and compare. Follow [psxrecomp#1135](https://github.com/RetroPortingToolKit/psxr
 ```powershell
 $env:Path = "D:\Cs\Cpp\Evil Mirror Recomplied\work\deps\toolchain\bin;$env:Path"
 Set-Location "D:\Cs\Cpp\Evil Mirror Recomplied\build\release"
-.\EvilMirrorRecompiled.exe --disc "D:\Cs\Cpp\Evil Mirror Recomplied\disc\Hugo - The Evil Mirror (USA) (En,Es).cue"
+.\EvilMirrorRecompiled.exe
 ```

@@ -41,6 +41,14 @@ window_title = "Hugo: The Evil Mirror Recompiled"
 memcard_dir = "saves"
 overlay_cache = true
 
+[launcher]
+# A lean launcher for players: no disc detail table, no Mods page, short Settings pages.
+compact = true
+# The player puts the disc image in "data" next to the game; it is found at every start, with no picker.
+disc_folder = "data"
+# Tab opens and closes the in-game menu (it was fast forward).
+menu_key = "Tab"
+
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
