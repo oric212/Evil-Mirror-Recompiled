@@ -48,3 +48,11 @@ build (`build/quick`, unoptimized Debug), which runs at 42 fps on average agains
 (about 125 in the level); the developer build is for tests, the release build (`build/release`) for playing. The
 port has its own app icon, launcher mark, cover and launcher colours, made from the project's logo
 (`packaging/art/make_art.py`, set in `title.toml`); the owner chose the violet colour scheme.
+
+2026-12-14: the black pause before the first frame is about 1 s shorter in the release build: the disc image is
+hashed for the replay recording with the framework's host-crypto hasher (2.72 s -> 1.65 s from start of emulation to
+frame 30, four runs each). Controller: the stick's D-pad threshold is 30% instead of 10% (Hugo no longer turns when
+the stick drifts sideways while walking), and vibration plays at 50% through a new framework setting (Vibration
+strength, General page). Both framework changes are local commits on a branch of the `external/psxrecomp`
+submodule, to be offered upstream; the submodule pointer in this repository still names the upstream commit. Not
+checked by hand yet.

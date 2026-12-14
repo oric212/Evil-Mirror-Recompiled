@@ -47,6 +47,11 @@ aspect_ratio = "4:3"
 
 [controller]
 default_mode = "digital"
+# Hugo turns with Left/Right and walks with Up. The stick folds onto the D-pad per axis; at the framework's 10%
+# a forward push with a little sideways drift also turned him. 30% (raw SDL units) keeps directions deliberate.
+deadzone = 9830
+# Percent of the game's motor level the host pad plays (the PS1 small motor is on/off and maps to full strength).
+rumble_strength = 50
 
 # Online mount gate: digests + track count + optional TOC fingerprint
 # (see docs/NETPLAY.md).

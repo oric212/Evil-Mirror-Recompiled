@@ -106,9 +106,26 @@ launcher mark, the window icon (`assets/psxrecomp.png`, which replaces the frame
 `packaging/art/launcher/assets/theme_game.ini` holds the violet launcher colours. All set in `title.toml`
 (`icon`, `cover`, `launcher_art`). The launcher's layout belongs to recomp-ui; a game sets only colours and images.
 
+## Pass of 2026-12-14
+
+- **Framework branch.** `external/psxrecomp` is checked out on the local branch `perf/replay-disc-digest-native-hash`
+  with two commits on top of the pinned upstream commit: the replay disc digest uses `psx_sha256_file`, and a
+  `[controller] rumble_strength` setting (0..100) scales the host motors. Both are meant for upstream pull requests;
+  this repository's submodule pointer stays at the upstream commit until they are merged. A plain
+  `git submodule update` would drop them from the build.
+- Changing recompiler sources rebuilds the OpenBIOS emitter in `external/psxrecomp/recompiler/build`; its
+  `CMakeCache.txt` still held the pre-move path and had to be deleted once.
+- Start-up measurement: run `build/release` with `--exit-at-frame 30` and time from the "thread scheduler" log line
+  to exit. 2.72 s before, 1.65 s after. A small sampler (thread contexts at 1 kHz, symbolized with
+  `llvm-symbolizer` against the developer build) found the stall; the toolchain's `lldb` cannot attach (missing DLL).
+- `game.toml [controller]`: `deadzone = 9830` (30%, the stick's D-pad threshold per axis) and `rumble_strength = 50`.
+  A per-player `pN_deadzone` saved by the launcher in `settings.toml` overrides the title value; the local
+  `build/release/settings.toml` was set to 9830 to match.
+- Replays from the developer build diverge at frame 60 in the release build, with or without these changes.
+
 ## Next
 
-The owner plays the first level and beyond in the **release** build, windowed (command below); the developer build
+The owner checks the stick and vibration, then plays the first level and beyond in the **release** build, windowed (command below); the developer build
 (`build/quick`, Debug) runs at 42 fps and stutters. PSXRecomp records a
 Playable Replay into `saves/replays` in the repository folder (ignored) (quit normally to finish it) and `overlay_captures.json` beside
 the exe if code streams from the disc. Then replay it headless with `--replay` and captures, compile any overlays,
