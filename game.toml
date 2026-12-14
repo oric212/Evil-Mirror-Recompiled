@@ -44,6 +44,14 @@ overlay_cache = true
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# Frame-rate readout in the top-left corner from the start (the game's pictures per second; F toggles it).
+fps_counter = true
+
+[timing]
+# The game runs out of PS1 CPU time in its 3D levels and shows a new picture on only about 49 of 60 VBlanks
+# (first level, 600 VBlanks). Twice the CPU time per VBlank lets it draw all 60. Its logic follows VBlanks, not
+# pictures: Hugo is at the same place at the same VBlank either way (2026-12-14).
+guest_cycle_scale = 2
 
 [controller]
 default_mode = "digital"

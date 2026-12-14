@@ -123,9 +123,31 @@ launcher mark, the window icon (`assets/psxrecomp.png`, which replaces the frame
   `build/release/settings.toml` was set to 9830 to match.
 - Replays from the developer build diverge at frame 60 in the release build, with or without these changes.
 
+## Second pass of 2026-12-14: sweep and frame rate
+
+- **Sweep tool**: `python tools/autotest/game_sweep.py [--worlds mobnuts,vikings,beavers] [--frames 9000] [--jobs 3]`
+  runs `build/release` with a hidden window, no launcher and SDL's dummy audio driver, one folder per case under
+  `work/autotest/` (memory cards, input script, captures, report), and writes `summary.tsv` (wall time, host
+  VBlanks/s, game pictures/s while playing, native %, interpreted addresses kernel/text/overlay, overlay loads,
+  freeze dumps) and a contact sheet per case. It resumes from the summary; `--again` reruns.
+- **Release menu timeline** (scale 2, unpaced, deterministic): Cross every 60 frames from 2,100 to 2,520 takes the
+  language (2,340), main menu (2,400), Easy (2,460) and skips the opening book (2,520); the world-select screen takes
+  Right from 2,700 (each press moves one world, wrapping), then Cross, four Crosses 150 frames apart for the film and
+  level card, and play starts 150 frames later. Normal and Hard need their own timeline (Down on the difficulty
+  menu); the developer build's timeline differs.
+- **Results** (9,000 frames, 3 jobs): Mobnuts 108 s, 90.0 VBlanks/s, 60.0 pictures/s; Vikings 113 s, 85.7, 60.0;
+  Beavers 120 s, 80.7, 59.9; 99.992% native, 0 overlay loads, one freeze dump each at frame 1 (start-up pause).
+  One job, Mobnuts: scale 2 91.3 VBlanks/s and 60.0 pictures/s, scale 1 132.4 and 44.5.
+- **Picture rate** counts GP1(05h) writes that move the display start (`pictures=` in the frame report, framework).
+  `PSX_GUEST_CYCLE_SCALE` overrides the title's scale for a run.
+- **Framework branch** now also has `e9e18558` (pictures counter, `[video] fps_counter`, launcher "Show frame
+  rate") and `df99f8d4` (small outlined readout at the top-left, unscaled, alpha-blended). Not seen by eye yet.
+- Scene notes: the scene manager is at 0x8017F078, its table of 30 scene objects at 0x8017F150; swapping a table
+  entry does not change the level.
+
 ## Next
 
-The owner checks the stick and vibration, then plays the first level and beyond in the **release** build, windowed (command below); the developer build
+The owner looks at the frame-rate readout (top-left; turn it off on the launcher's General page, "Show frame rate", or with F) and checks the stick and vibration, then plays the first level and beyond in the **release** build, windowed (command below); the developer build
 (`build/quick`, Debug) runs at 42 fps and stutters. PSXRecomp records a
 Playable Replay into `saves/replays` in the repository folder (ignored) (quit normally to finish it) and `overlay_captures.json` beside
 the exe if code streams from the disc. Then replay it headless with `--replay` and captures, compile any overlays,

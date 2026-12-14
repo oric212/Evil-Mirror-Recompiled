@@ -11,7 +11,8 @@ explains the approach.
 | Code generation and build | 🔵 2,998 functions generated (11 seeded from virtual-method tables); developer build compiles |
 | Boot to the title menu | 🔵 Logos, ITE Media film, Hugo-Net clip, title screen and language menu reached in an automated run |
 | Menus to the first level | 🔵 Language, main menu, new game, difficulty, film and loading to the first level (ice slope) with scripted input |
-| Worlds and overlays | 🔧 First level runs; no overlay code ran up to it |
+| Worlds and overlays | 🔵 All three worlds reached from the world-select screen by the sweep tool and played 9,000 frames each; no overlay code ran |
+| Frame rate | 🔵 60 pictures per second in the levels (was about 49) with `guest_cycle_scale = 2` |
 | Films, music, sound | ⏳ Not reached yet |
 | Controllers, memory card | ⏳ Not reached yet |
 | Data archive research | 🔧 Surveyed by hand ([disc layout](reference/DISC_LAYOUT.md)) |
@@ -56,3 +57,14 @@ the stick drifts sideways while walking), and vibration plays at 50% through a n
 strength, General page). Both framework changes are local commits on a branch of the `external/psxrecomp`
 submodule, to be offered upstream; the submodule pointer in this repository still names the upstream commit. Not
 checked by hand yet.
+
+2026-12-14, second pass: a whole-game sweep (`tools/autotest/game_sweep.py`) drives the release build silently
+through the menus to each of the three worlds (the world-select screen offers Mobnuts, Berserk Vikings and Roman
+Beavers from the start) and plays each for 9,000 frames with seeded random walking and jumping. All three ran to
+the end with 99.99% native code, no overlay code and no stall past the start-up pause. In the 3D levels the game
+ran out of PS1 CPU time and drew a new picture on about 49 of 60 VBlanks; `[timing] guest_cycle_scale = 2` gives it
+twice the CPU time per VBlank and it now draws 60 (59.9-60.0 in all three worlds). Its logic follows VBlanks, so
+Hugo is at the same place at the same VBlank either way. Cost: unpaced, the release build runs 91 VBlanks/s
+instead of 132, still 1.5 times real time. A small frame-rate readout (the game's pictures per second) is on by
+default in the top-left corner; it is a new framework setting (`[video] fps_counter`, launcher General page "Show
+frame rate", F toggles it). Not played or looked at by hand yet; frame times in a paced window not measured.
