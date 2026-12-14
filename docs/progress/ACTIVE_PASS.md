@@ -177,6 +177,18 @@ launcher mark, the window icon (`assets/psxrecomp.png`, which replaces the frame
   scale change on screen (no log on that run), the compact General page's new Screen card ("Show frame rate"),
   framework unit tests (not built or run).
 
+## Fourth pass of 2026-12-14: clearer resolution and supersampling
+
+- **Owner's request**: Internal resolution and Supersampling were confusing; short descriptions, fewer resolutions.
+- psxrecomp (`feat/lean-launcher-menu`): with `compact`, Internal resolution lists `native,2x,3x,4x,6x,8x,display`
+  (labels Native ... Match screen, as the in-game menu); a saved value outside the list is appended so the row still
+  shows it. The eight compact rows get one plain sentence each as their description; Screen model choices are
+  capitalised; the in-game Resolution and Supersampling rows use the same wording.
+- recomp-ui (`feat/compact-dashboard`): a compact launcher draws each row's description under its control.
+- **Checked on the release build (2026-12-14, `work/frames/launcher-display-descriptions.jpg`,
+  `launcher-resolution-choices.jpg`)**: seven choices in the list, descriptions under every Display row. Not
+  checked: the capitalised Screen model labels on screen (built after the screenshots), framework unit tests.
+
 ## Next
 
 The owner tries the lean launcher and the Tab menu (Picture: Resolution, Supersampling) and says what to cut or

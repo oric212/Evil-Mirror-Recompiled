@@ -15,7 +15,7 @@ explains the approach.
 | Frame rate | 🔵 60 pictures per second in the levels (was about 49) with `guest_cycle_scale = 2` |
 | Films, music, sound | ⏳ Not reached yet |
 | Controllers, memory card | ⏳ Not reached yet |
-| Launcher and in-game menu | 🔵 Lean launcher (disc from the `data` folder, short Settings), Tab menu with Resolution and Supersampling; checked by screenshot, not played |
+| Launcher and in-game menu | 🔵 Lean launcher (disc from the `data` folder, short Settings), Tab menu with Resolution and Supersampling; 7 resolution choices and a one-line description under each Settings row; checked by screenshot, not played |
 | Data archive research | 🔧 Surveyed by hand ([disc layout](reference/DISC_LAYOUT.md)) |
 
 Statuses: ✅ matches the original (compared with the Beetle oracle), 🟢 tested (played or listened to), 🔵 runs (automated
