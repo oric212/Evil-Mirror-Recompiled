@@ -189,6 +189,19 @@ launcher mark, the window icon (`assets/psxrecomp.png`, which replaces the frame
   `launcher-resolution-choices.jpg`)**: seven choices in the list, descriptions under every Display row. Not
   checked: the capitalised Screen model labels on screen (built after the screenshots), framework unit tests.
 
+## Fifth pass of 2026-12-14: Mods page in the compact launcher
+
+- **Owner's request**: a mod menu in the launcher that toggles mods; the README to describe all changes.
+- recomp-ui (`feat/compact-dashboard`): `RecompLauncherCModPackage.installed` (appended; the player installed the
+  package, whether or not it is in use; `removable` is false for a package in use, so it cannot tell). The compact
+  launcher shows the Mods button again; its page lists installed packages only, one card each (name, version,
+  author, description, error), and one switch turns all of the package's listed features on or off. Bundled
+  framework packages stay on Settings. Without installed mods it says where to put them.
+- psxrecomp (`feat/lean-launcher-menu`): the mod provider sets `installed` for packages from `mods/installed`.
+- **Checked on the release build (2026-12-14, `work/frames/launcher-mods-page.jpg`)**: the Mods button is on the
+  dashboard, the page lists the one local package, and the switch turns it off and on again. Not checked: that the
+  choice reaches the game on PLAY, the empty-folder message, framework unit tests.
+
 ## Next
 
 The owner tries the lean launcher and the Tab menu (Picture: Resolution, Supersampling) and says what to cut or
